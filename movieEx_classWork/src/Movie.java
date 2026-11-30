@@ -1,5 +1,5 @@
 public class Movie {
-    public enum genres {
+    public enum Genre {
         UNKOWN,
         ACTYION,
         HORROR,
@@ -9,7 +9,7 @@ public class Movie {
 
     private String title;
     private int duration = 90;
-    private genres genre = genres.UNKOWN;
+    private Genre genre = Genre.UNKOWN;
 
     private static int next_id = 1;
     private final int id;
@@ -22,7 +22,7 @@ public class Movie {
         next_id++;
     }
 
-    public Movie(String title, int duration, genres genre) {
+    public Movie(String title, int duration, Genre genre) {
         this.title = title;
         setDuration(duration);
         this.genre = genre;
@@ -32,6 +32,14 @@ public class Movie {
 
     public int getDuration() {
         return duration;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public Genre getGenre() {
+        return genre;
     }
 
     public void setDuration(int duration) {
@@ -49,4 +57,6 @@ public class Movie {
                 ", id=" + id +
                 '}';
     }
+
+
 }
