@@ -8,7 +8,7 @@ public class Movie {
     }
 
     private String title;
-    private int duration;
+    private int duration = 90;
     private genres genre = genres.UNKOWN;
 
     private static int next_id = 1;
@@ -17,17 +17,36 @@ public class Movie {
 
     public Movie(String title, int duration) {
         this.title = title;
-        this.duration = duration;
+        setDuration(duration);
         id = next_id;
         next_id++;
     }
 
     public Movie(String title, int duration, genres genre) {
         this.title = title;
-        this.duration = duration;
+        setDuration(duration);
         this.genre = genre;
         id = next_id;
         next_id++;
     }
 
+    public int getDuration() {
+        return duration;
+    }
+
+    public void setDuration(int duration) {
+        if (duration <= 0)
+            return;
+        this.duration = duration;
+    }
+
+    @Override
+    public String toString() {
+        return "Movie{" +
+                "title='" + title + '\'' +
+                ", duration=" + duration +
+                ", genre=" + genre +
+                ", id=" + id +
+                '}';
+    }
 }
